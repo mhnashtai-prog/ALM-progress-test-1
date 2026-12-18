@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>INTUITY — A1 to A2 Progress Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..900&family=Geist+Mono:wght@400..600&family=Anton&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#F3F1ED;color:#14110E;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font-family:inherit;color:inherit;cursor:pointer}
+em{font-style:normal;color:#9A6A3C;font-weight:700}
+.app{height:100dvh;max-width:760px;margin:0 auto;display:flex;flex-direction:column;padding:0 16px env(safe-area-inset-bottom,0px)}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 0 9px;border-bottom:1px solid #CFC8BC;flex:none}
+.back,.lvl{min-width:88px;font:600 .66rem 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#4A4541;text-decoration:none}
+.lvl{text-align:right;color:#6B645C}.lvl b{color:#14110E}
+.ttl{text-align:center;line-height:1}
+.ttl b{display:block;font:400 1.3rem Anton,Impact,sans-serif;letter-spacing:.14em}
+.ttl span{display:block;margin-top:3px;font:600 .6rem 'Geist Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#6B645C}
+.stage{flex:1;min-height:0;overflow:auto;padding:14px 0 18px;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+.kicker{display:flex;align-items:center;gap:9px;font:600 .64rem 'Geist Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#6B645C}
+.kicker:before{content:"";width:18px;height:6px;background:#C2956E}
+h2{font:400 clamp(1.6rem,6vw,2.3rem)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:8px 0 8px}
+.lp{margin:0 0 12px;font-size:.95rem;line-height:1.45;color:#3A3530}
+.card{background:#FBF8F3;border:1px solid #E2DBD1;border-radius:20px;padding:18px;box-shadow:0 26px 44px -32px rgba(20,17,14,.55);animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.meta{display:flex;justify-content:space-between;gap:10px;font:500 .62rem/1.2 'Geist Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8A837A;margin:0 0 7px}
+.meta b{color:#14110E}
+.pb{height:4px;border-radius:4px;background:rgba(118,118,128,.16);overflow:hidden;margin-bottom:12px}
+.pb i{display:block;height:100%;background:#C2956E;transition:width .3s}
+.secs{display:grid;gap:6px;margin:6px 0 14px;padding:0;list-style:none}
+.secs li{display:flex;align-items:center;gap:10px;background:#F6F2EA;border:1px solid #E2DBD1;border-radius:12px;padding:9px 12px;font-weight:600;font-size:.95rem}
+.secs li span{flex:none;width:24px;height:24px;border-radius:50%;background:#14110E;color:#FBF8F3;display:grid;place-items:center;font:600 .68rem 'Geist Mono',monospace}
+.secs li small{margin-left:auto;font:500 .6rem 'Geist Mono',monospace;letter-spacing:.12em;color:#8A837A}
+.sent{font:400 clamp(1.25rem,5vw,1.7rem)/1.5 Geist,sans-serif;margin:18px 0 20px}
+.slot{display:inline-block;min-width:6.5ch;padding:0 8px;border-bottom:2px solid #14110E;background:rgba(194,149,110,.14);border-radius:6px 6px 0 0;text-align:center;font-weight:700}
+.opts{display:grid;gap:10px}
+.opts button{min-height:54px;border-radius:16px;border:1px solid #DDD7CD;background:#FBF8F3;font:600 1.05rem Geist,sans-serif;padding:8px 16px;text-align:left;transition:transform .12s}
+.opts button:active{transform:scale(.985)}
+.opts button.pick{background:#14110E;color:#FBF8F3;border-color:#14110E}
+.opts button.ok{background:#4F6E63;color:#fff;border-color:#4F6E63}
+.opts button.ny{background:#B5583A;color:#fff;border-color:#B5583A}
+.fb{min-height:40px;margin-top:12px;font-size:.92rem;line-height:1.4;color:#4A4541}
+.fb b{color:#14110E}
+.nav{display:flex;gap:10px;margin-top:14px;flex:none}
+.btn{flex:1;min-height:50px;border-radius:999px;border:0;background:rgba(118,118,128,.14);font:600 .72rem/1.1 'Geist Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:0 14px;text-align:center}
+.btn.go{background:#14110E;color:#FBF8F3}
+.btn:disabled{opacity:.35;cursor:default}
+.big{font:400 clamp(3.2rem,16vw,5.4rem)/1 Anton,Impact,sans-serif}
+.big small{font-size:.4em;color:#8A837A}
+.verdict{font:600 1rem/1.4 Geist,sans-serif;margin:6px 0 4px}
+.bars{display:grid;gap:8px;margin:14px 0}
+.br{display:grid;grid-template-columns:1fr 38px;gap:4px 10px;align-items:center;font-size:.9rem;font-weight:600}
+.br i{grid-column:1/3;display:block;height:6px;border-radius:6px;background:rgba(118,118,128,.16);overflow:hidden}
+.br i u{display:block;height:100%;background:#4F6E63;text-decoration:none}
+.br.low i u{background:#B5583A}.br.mid i u{background:#C2956E}
+.br span{text-align:right;font:600 .78rem 'Geist Mono',monospace}
+.rv{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.rv h3{margin:14px 0 2px;font:600 .62rem 'Geist Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#6B645C}
+.rv li.q{background:#F3EEE5;border-radius:12px;padding:10px 12px;font-size:.95rem;line-height:1.4}
+.rv .no{color:#B5583A;text-decoration:line-through;font-weight:600}
+.rv .yes{color:#4F6E63;font-weight:700}
+.rv .why{display:block;margin-top:4px;font-size:.85rem;color:#4A4541}
+.row{display:grid;gap:10px;margin-top:14px}
+@media (max-width:440px){.app{padding:0 12px}.back,.lvl{min-width:70px;font-size:.58rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hd">
+    <a class="back" href="/">← Grammar</a>
+    <div class="ttl"><b>INTUITY</b><span>Progress Test</span></div>
+    <span class="lvl">A1 <b>→ A2</b></span>
+  </header>
+  <main class="stage" id="stage"></main>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const store={get(k,d){try{return localStorage.getItem('intuity.pt.'+k)||d}catch(e){return d}},set(k,v){try{localStorage.setItem('intuity.pt.'+k,v)}catch(e){}}};
+
+/* [sentence, correct, wrong, wrong, why] */
+const SECTIONS=[
+{name:'Verbs',qs:[
+ ['She ___ a teacher.','is','are','am','With he / she / it we use <b>is</b>.'],
+ ['My brother ___ football every Saturday.','plays','play','playing','He / she / it + verb with <b>-s</b> in the present simple.'],
+ ['They ___ three children.','have','has','haves','With I / you / we / they we use <b>have</b>.'],
+ ['___ you like pizza?','Do','Does','Are','Questions with you in the present simple start with <b>Do</b>.'],
+ ['He ___ get up at six on Sundays.','doesn\'t','don\'t','isn\'t','Negative with he / she / it: <b>doesn\'t</b> + base verb.'],
+ ['I ___ in Lisbon.','live','lives','living','With I we use the base form: <b>live</b>.'],
+ ['We ___ tired today.','are','is','have','With we / you / they the verb to be is <b>are</b>.']]},
+{name:'Pronouns & possessive pronouns',qs:[
+ ['Maria is my friend. I like ___.','her','she','hers','After a verb we use an object pronoun: <b>her</b>.'],
+ ['This is my book. It is ___.','mine','my','me','A possessive pronoun replaces the noun: <b>mine</b>.'],
+ ['Tom and Ana are my friends. ___ are in the garden.','They','Them','Their','The subject of the sentence is <b>They</b>.'],
+ ['We have a new car. ___ car is red.','Our','Ours','We','Before a noun we use a possessive adjective: <b>Our</b>.'],
+ ['Can you help ___, please?','me','I','mine','After a verb we use an object pronoun: <b>me</b>.'],
+ ['These shoes are not mine. Are they ___?','yours','your','you','A possessive pronoun stands alone: <b>yours</b>.'],
+ ['He is my brother. I love ___.','him','he','his','After a verb we use an object pronoun: <b>him</b>.']]},
+{name:'Singular & plurals',qs:[
+ ['One child, two ___.','children','childs','childrens','Irregular plural: child → <b>children</b>.'],
+ ['One box, three ___.','boxes','boxs','boxies','Words ending in -x add <b>-es</b>.'],
+ ['One baby, two ___.','babies','babys','babyes','Consonant + y: change y to <b>-ies</b>.'],
+ ['One man, five ___.','men','mans','mens','Irregular plural: man → <b>men</b>.'],
+ ['One bus, two ___.','buses','buss','bus','Words ending in -s add <b>-es</b>.'],
+ ['This is a tooth. These are my ___.','teeth','tooths','teeths','Irregular plural: tooth → <b>teeth</b>.'],
+ ['One knife, two ___.','knives','knifes','knive','Words ending in -fe change to <b>-ves</b>.']]},
+{name:'Opposites',qs:[
+ ['The opposite of "hot" is ___.','cold','dry','old','hot ↔ <b>cold</b>.'],
+ ['The opposite of "big" is ___.','small','tall','long','big ↔ <b>small</b>.'],
+ ['The shop is not open. It is ___.','closed','clean','cheap','open ↔ <b>closed</b>.'],
+ ['The opposite of "easy" is ___.','difficult','dirty','early','easy ↔ <b>difficult</b>.'],
+ ['The opposite of "early" is ___.','late','last','slow','early ↔ <b>late</b>.'],
+ ['The opposite of "buy" is ___.','sell','pay','send','buy ↔ <b>sell</b>.'],
+ ['A grandfather is old. A baby is ___.','young','tall','cheap','old ↔ <b>young</b> (for people).']]},
+{name:'Tenses: past, -ing, future',qs:[
+ ['Yesterday I ___ to the cinema.','went','go','going','Past simple of go is <b>went</b> (irregular).'],
+ ['Look! The baby ___.','is sleeping','sleeps','slept','Something happening now: <b>is sleeping</b>.'],
+ ['I think it ___ rain tomorrow.','will','did','is','Future prediction: <b>will</b> + base verb.'],
+ ['Last week she ___ a new phone.','bought','buy','buyed','Past simple of buy is <b>bought</b> (irregular).'],
+ ['They ___ TV at the moment.','are watching','watch','watched','"At the moment" → present continuous: <b>are watching</b>.'],
+ ['Next summer we ___ travel to Spain.','are going to','going to','will to','Plans: <b>are going to</b> + base verb.'],
+ ['She ___ her homework yesterday evening.','finished','finish','finishes','Regular past simple: verb + <b>-ed</b>.']]},
+{name:'Modals & auxiliaries',qs:[
+ ['___ I open the window? It is hot in here.','Can','Are','Does','Asking permission: <b>Can</b> I …?'],
+ ['She ___ speak French very well.','can','cans','is can','Modal verbs never take -s: <b>can</b>.'],
+ ['You ___ drive without a licence. It is illegal.','mustn\'t','must','should','Prohibition: <b>mustn\'t</b>.'],
+ ['___ they live in London? No, they live in Paris.','Do','Does','Are','Present simple question with they: <b>Do</b>.'],
+ ['I ___ understand this word. Can you help me?','don\'t','doesn\'t','am not','With I the negative is <b>don\'t</b> + base verb.'],
+ ['You look tired. You ___ go to bed early.','should','are','do','Advice: <b>should</b> + base verb.'],
+ ['He ___ not at home. He is at work.','is','does','can','To be + not: <b>is</b> not.']]},
+{name:'Possessives',qs:[
+ ['This is ___ bag.','Anna\'s','Annas','Annas\'','One owner: name + <b>\'s</b>.'],
+ ['The ___ toys are on the floor.','children\'s','childrens','childrens\'','Irregular plural without -s: <b>children\'s</b>.'],
+ ['These are my two ___ books.','sisters\'','sister\'s','sisters','Two owners (plural in -s): <b>sisters\'</b>.'],
+ ['The dog is hungry. ___ bowl is empty.','Its','It\'s','Their','<b>Its</b> = belonging to it (no apostrophe).'],
+ ['Mr and Mrs Lopez have a son. ___ son is ten.','Their','There','They\'re','<b>Their</b> shows possession.'],
+ ['___ coat is this? It is mine.','Whose','Who\'s','Who','<b>Whose</b> asks about the owner.'],
+ ['James is Maria\'s brother. Maria is ___ sister.','his','her','hers','James is a man, so <b>his</b>.']]},
+{name:'Comparatives & superlatives',qs:[
+ ['My brother is ___ than me.','taller','more tall','tallest','Short adjective: add <b>-er</b>.'],
+ ['This is the ___ film I have ever seen.','best','better','most good','Irregular: good → better → <b>best</b>.'],
+ ['English is ___ than German for me.','easier','more easy','easiest','Consonant + y: y → i + <b>-er</b>.'],
+ ['Mount Everest is the ___ mountain in the world.','highest','higher','most high','Top of a group: the + <b>-est</b>.'],
+ ['A plane is ___ than a train.','faster','more fast','fastest','Comparing two things: <b>-er</b> than.'],
+ ['Lisbon is ___ than Funchal.','more expensive','expensiver','most expensive','Long adjective: <b>more</b> + adjective + than.'],
+ ['He is the ___ boy in the class.','happiest','happyest','most happy','Consonant + y: y → i + <b>-est</b>.']]},
+{name:'Infinitives & gerunds',qs:[
+ ['I want ___ a new phone.','to buy','buying','buy','<b>want</b> + to + verb.'],
+ ['She enjoys ___ to music.','listening','to listen','listen','<b>enjoy</b> + verb-ing.'],
+ ['We must ___ early tomorrow.','get up','to get up','getting up','After a modal (must) use the base verb.'],
+ ['He is good at ___ chess.','playing','to play','play','After a preposition use verb-ing.'],
+ ['They decided ___ a taxi.','to take','taking','take','<b>decide</b> + to + verb.'],
+ ['I finished ___ my homework at nine.','doing','to do','do','<b>finish</b> + verb-ing.'],
+ ['My sister hopes ___ a doctor.','to be','being','be','<b>hope</b> + to + verb.']]},
+{name:'Prepositions of time & place',qs:[
+ ['My class starts ___ 9 o\'clock.','at','in','on','Clock times: <b>at</b>.'],
+ ['I was born ___ July.','in','on','at','Months: <b>in</b>.'],
+ ['We have a party ___ Saturday.','on','in','at','Days: <b>on</b>.'],
+ ['I get up ___ the morning.','in','on','at','Parts of the day: <b>in</b> the morning.'],
+ ['The bank is ___ the school and the post office.','between','in','at','Two things on each side: <b>between</b>.'],
+ ['Wait for me ___ the bus stop.','at','in','on','A point or place: <b>at</b> the bus stop.'],
+ ['The dog is hiding ___ the table.','under','at','between','Below something: <b>under</b>.']]}
+];
+
+const stage=$('stage');
+let st=null;
+const total=SECTIONS.reduce((a,s)=>a+s.qs.length,0);
+
+function build(){
+ const l=[];
+ SECTIONS.forEach((s,si)=>s.qs.forEach((q,qi)=>l.push({si,qi,s:q[0],ans:q[1],opts:shuf([q[1],q[2],q[3]]),why:q[4],pick:null})));
+ return l;
+}
+function begin(list,mode){st={list,i:0,mode};drawQ()}
+
+/* start */
+function drawStart(){
+ const best=store.get('best','');
+ stage.innerHTML='<div class="card"><div class="kicker">A1 → A2</div><h2>Progress test</h2>'+
+ '<p class="lp">'+total+' questions in '+SECTIONS.length+' sections, 7 sentences each. Choose the correct word or phrase for every gap. You will see your score and can review your mistakes at the end.</p>'+
+ '<ol class="secs">'+SECTIONS.map((s,i)=>'<li><span>'+(i+1)+'</span>'+esc(s.name)+'<small>7</small></li>').join('')+'</ol>'+
+ (best?'<p class="lp">Your best score: <b>'+esc(best)+' / '+total+'</b></p>':'')+
+ '<div class="row"><button class="btn go" id="go">Start the test</button></div></div>';
+ $('go').onclick=()=>begin(build(),'test');
+}
+
+/* question */
+function sentHTML(x,fill,cls){return esc(x.s).replace('___','<span class="slot'+(cls?' '+cls:'')+'">'+(fill?esc(fill):'&nbsp;')+'</span>')}
+function drawQ(){
+ const x=st.list[st.i],n=st.list.length,practice=st.mode==='practice',done=practice&&x.pick!==null;
+ stage.innerHTML='<div class="meta"><span>'+(practice?'Practice':'Section '+(x.si+1)+' / '+SECTIONS.length)+' · <b>'+esc(SECTIONS[x.si].name)+'</b></span><span>'+(st.i+1)+' / '+n+'</span></div>'+
+ '<div class="pb"><i style="width:'+(st.i/n*100)+'%"></i></div>'+
+ '<div class="card"><p class="sent">'+sentHTML(x,x.pick)+'</p><div class="opts" id="op">'+x.opts.map(o=>'<button data-o="'+esc(o)+'">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div></div>'+
+ '<div class="nav"><button class="btn" id="bk"'+(st.i&&!practice?'':' disabled')+'>‹ Back</button><button class="btn go" id="nx"'+(x.pick===null?' disabled':'')+'>'+(st.i===n-1?'Finish':'Next ›')+'</button></div>';
+ const bs=[].slice.call($('op').querySelectorAll('button'));
+ const mark=()=>bs.forEach(b=>{
+  b.classList.remove('pick','ok','ny');
+  if(practice&&x.pick!==null){if(b.dataset.o===x.ans)b.classList.add('ok');else if(b.dataset.o===x.pick)b.classList.add('ny')}
+  else if(b.dataset.o===x.pick)b.classList.add('pick');
+ });
+ mark();
+ if(done)$('fb').innerHTML=(x.pick===x.ans?'✓ Right. ':'Not yet. ')+x.why;
+ bs.forEach(b=>b.onclick=()=>{
+  if(practice&&x.pick!==null)return;
+  x.pick=b.dataset.o;mark();$('nx').disabled=false;
+  document.querySelector('.slot').textContent=x.pick;
+  if(practice)$('fb').innerHTML=(x.pick===x.ans?'✓ Right. ':'Not yet. ')+x.why;
+ });
+ $('bk').onclick=()=>{if(st.i>0){st.i--;drawQ()}};
+ $('nx').onclick=()=>{if(x.pick===null)return;if(st.i===n-1)drawResult();else{st.i++;drawQ()}};
+}
+
+/* results */
+function drawResult(){
+ const l=st.list,score=l.filter(x=>x.pick===x.ans).length,n=l.length,pct=Math.round(score/n*100),wrong=l.filter(x=>x.pick!==x.ans);
+ if(st.mode==='test'&&score>+store.get('best','0'))store.set('best',String(score));
+ const verdict=pct>=85?'Excellent. You are ready for A2.':pct>=65?'Good work. You are nearly there: review the mistakes below.':'A solid start. Revise the topics in red and try again.';
+ const bySec=SECTIONS.map((s,si)=>{const q=l.filter(x=>x.si===si);return{name:s.name,n:q.length,ok:q.filter(x=>x.pick===x.ans).length}}).filter(s=>s.n);
+ stage.innerHTML='<div class="card"><div class="kicker">'+(st.mode==='test'?'Your result':'Practice result')+'</div><div class="big">'+score+'<small> / '+n+'</small></div>'+
+ '<div class="verdict">'+pct+'% · '+verdict+'</div>'+
+ '<div class="bars">'+bySec.map(s=>{const p=s.ok/s.n*100;return '<div class="br '+(p<60?'low':p<85?'mid':'')+'"><div>'+esc(s.name)+'</div><span>'+s.ok+'/'+s.n+'</span><i><u style="width:'+p+'%"></u></i></div>'}).join('')+'</div>'+
+ '<div class="row">'+
+  '<button class="btn go" id="rv"'+(wrong.length?'':' disabled')+'>Review errors ('+wrong.length+')</button>'+
+  '<button class="btn" id="pr"'+(wrong.length?'':' disabled')+'>Practise my mistakes</button>'+
+  '<button class="btn" id="rt">Take the test again</button></div></div>';
+ $('rv').onclick=()=>drawReview(wrong);
+ $('pr').onclick=()=>begin(wrong.map(x=>Object.assign({},x,{opts:shuf(x.opts),pick:null})),'practice');
+ $('rt').onclick=()=>begin(build(),'test');
+}
+function drawReview(wrong){
+ let out='',cur=-1;
+ wrong.forEach(x=>{
+  if(x.si!==cur){cur=x.si;out+='<h3>'+esc(SECTIONS[x.si].name)+'</h3>'}
+  out+='<li class="q">'+sentHTML(x,x.ans,'')+'<br>Your answer: <span class="no">'+esc(x.pick)+'</span> → <span class="yes">'+esc(x.ans)+'</span><span class="why">'+x.why+'</span></li>';
+ });
+ stage.innerHTML='<div class="card"><div class="kicker">Review errors</div><h2>'+wrong.length+' to review</h2><ul class="rv">'+out+'</ul>'+
+ '<div class="row"><button class="btn go" id="pr">Practise my mistakes</button><button class="btn" id="bk">‹ Back to score</button></div></div>';
+ $('pr').onclick=()=>begin(wrong.map(x=>Object.assign({},x,{opts:shuf(x.opts),pick:null})),'practice');
+ $('bk').onclick=drawResult;
+}
+
+drawStart();
+})();
+</script>
+</body>
+</html>
